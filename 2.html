@@ -1,0 +1,2146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار تجريبي - الكفايات اللغوية 2</title>
+  <!-- خط القاهرة / تجوال لتحسين القراءة بالعربية -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <!-- مكتبة Tailwind CSS للتصميم المتجاوب -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Tajawal', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .option-card {
+      transition: all 0.18s ease-in-out;
+    }
+    .option-card:active {
+      transform: scale(0.99);
+    }
+    /* تخصيص شريط التمرير */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800 selection:bg-teal-100 selection:text-teal-900">
+
+  <!-- الشريط العلوي -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center font-extrabold text-xl shadow-sm">
+          ك٢
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">اختبار تجريبي: الكفايات اللغوية ٢</h1>
+          <p class="text-xs text-slate-500">الوحدة القرائية + الوحدة الكتابية (أوراق عمل مدائن الفهد)</p>
+        </div>
+      </div>
+
+      <!-- أدوات التحكم السريعة أثناء الاختبار -->
+      <div id="examHeaderControls" class="hidden flex items-center gap-2 sm:gap-3">
+        <div class="flex items-center gap-1.5 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200 text-slate-700 font-bold text-sm">
+          <svg class="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="timerDisplay">20:00</span>
+        </div>
+        <button onclick="confirmReturnHome()" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 border border-slate-200 transition">
+          الرئيسية
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+
+    <!-- 1. شاشة البداية واختيار النموذج -->
+    <section id="homeScreen" class="space-y-6">
+      <div class="bg-gradient-to-l from-teal-700 to-emerald-600 rounded-2xl p-6 sm:p-8 text-white shadow-md">
+        <span class="inline-block bg-white/20 backdrop-blur-sm text-white text-xs font-bold px-3 py-1 rounded-full mb-3">
+          استعد لاختبار الغد بثقة
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">محاكي الاختبار النهائي (٢٠ سؤالًا لكل نموذج)</h2>
+        <p class="text-teal-50 text-sm sm:text-base max-w-2xl leading-relaxed">
+          تم تجميع جميع أسئلة أوراق العمل (٨٨ سؤالًا من الوحدتين القرائية والكتابية) في نماذج تدريبية من ٢٠ سؤالًا (اختيار من متعدد + صح أو خطأ) مع رسوم توضيحية وتصحيح فوري وشرح للإجابات.
+        </p>
+      </div>
+
+      <!-- بطاقات اختيار النماذج -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- النموذج الأول -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-teal-500 transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-xl bg-teal-50 text-teal-700 font-bold text-xs">النموذج الأول (١)</span>
+              <span class="text-xs font-medium text-slate-400">٢٠ سؤالًا • ٢٠ دقيقة</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900 mb-2">الاختبار التجريبي الأول</h3>
+            <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+              يغطي أساسيات الفهم القرائي (الحرفي والتحليلي والنقدي)، لغة المجال، الدقة العلمية، ومناهج الاستدلال (الاستقراء والاستنتاج والقياس).
+            </p>
+          </div>
+          <button onclick="startExam('model1')" class="w-full py-3.5 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-base shadow-sm transition flex items-center justify-center gap-2">
+            <span>ابدأ النموذج الأول الآن</span>
+            <svg class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- النموذج الثاني -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-indigo-500 transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-xl bg-indigo-50 text-indigo-700 font-bold text-xs">النموذج الثاني (٢)</span>
+              <span class="text-xs font-medium text-slate-400">٢٠ سؤالًا مختلفًا • ٢٠ دقيقة</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900 mb-2">الاختبار التجريبي الثاني</h3>
+            <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+              أسئلة جديدة تمامًا من نفس الورقتين: وصف الظواهر والتجارب العلمية، مفاتيح الأسئلة (ما، من، كيف)، الأعراف الكتابية، وبناء النص الاستدلالي.
+            </p>
+          </div>
+          <button onclick="startExam('model2')" class="w-full py-3.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-base shadow-sm transition flex items-center justify-center gap-2">
+            <span>ابدأ النموذج الثاني الآن</span>
+            <svg class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- اختبار عشوائي شامل -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-amber-500 transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-xl bg-amber-50 text-amber-700 font-bold text-xs">توليد تلقائي</span>
+              <span class="text-xs font-medium text-slate-400">٢٠ سؤالًا عشوائيًا</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900 mb-2">اختبار عشوائي متجدد (نموذج ٣+)</h3>
+            <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+              يسحب لك ٢٠ سؤالًا عشوائيًا في كل مرة من كامل بنك الأسئلة (٨٨ سؤالًا) لضمان إتقانك لجميع فقرات الاختبار دون استثناء.
+            </p>
+          </div>
+          <button onclick="startExam('random')" class="w-full py-3.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-base shadow-sm transition flex items-center justify-center gap-2">
+            <span>توليد اختبار عشوائي جديد</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- المراجعة الشاملة لبنك الأسئلة -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-slate-400 transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs">اختبار الماراثون</span>
+              <span class="text-xs font-medium text-slate-400" id="totalBankCount">٨٨ سؤالًا</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900 mb-2">اختبار شامل لجميع أسئلة الورقتين</h3>
+            <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+              إذا أردت اختبار نفسك في كل سؤال ورد في ملف الوحدة القرائية وملف الوحدة الكتابية دفعة واحدة.
+            </p>
+          </div>
+          <button onclick="startExam('all')" class="w-full py-3.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-base shadow-sm transition flex items-center justify-center gap-2">
+            <span>ابدأ الاختبار الشامل الكامل</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- إحصائيات محفوظة محليًا -->
+      <div id="statsBanner" class="hidden bg-white rounded-2xl p-5 border border-slate-200 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-lg">
+            ★
+          </div>
+          <div>
+            <h4 class="font-bold text-slate-900 text-sm">سجل تدريبك السابق</h4>
+            <p id="statsSummaryText" class="text-xs text-slate-500">أكملت ٠ اختبارات حتى الآن.</p>
+          </div>
+        </div>
+        <button id="practiceMissedHomeBtn" onclick="startMissedPractice()" class="hidden px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-sm border border-rose-200 transition">
+          تدرب على أخطائك السابقة (<span id="missedCountBadge">0</span>)
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. شاشة أداء الاختبار -->
+    <section id="examScreen" class="hidden space-y-5">
+      <!-- شريط التقدم ومعلومات النموذج -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span id="examBadgeTitle" class="px-3 py-1 rounded-xl bg-teal-50 text-teal-700 font-extrabold text-xs sm:text-sm">النموذج الأول</span>
+            <span id="questionUnitTag" class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-600 font-bold text-xs">الوحدة القرائية</span>
+          </div>
+          <div class="text-sm font-bold text-slate-700">
+            السؤال <span id="currentQNum" class="text-teal-600 font-extrabold">1</span> من <span id="totalQNum">20</span>
+            <span class="text-slate-400 mx-1">|</span>
+            <span class="text-xs text-slate-500">المُجاب: <span id="answeredCount" class="font-bold text-slate-800">0</span></span>
+          </div>
+        </div>
+        <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+          <div id="progressBar" class="bg-teal-600 h-full rounded-full transition-all duration-300" style="width: 5%"></div>
+        </div>
+      </div>
+
+      <!-- بطاقة السؤال الحالي -->
+      <div class="bg-white rounded-2xl p-5 sm:p-8 border border-slate-200 shadow-sm">
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <span id="questionTypeLabel" class="text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-3 py-1 rounded-lg">
+            اختر الإجابة الصحيحة
+          </span>
+          <label class="inline-flex items-center gap-2 cursor-pointer text-xs sm:text-sm font-bold text-amber-700 bg-amber-50 hover:bg-amber-100 px-3 py-1.5 rounded-xl border border-amber-200 transition">
+            <input type="checkbox" id="flagCheckbox" onchange="toggleFlag()" class="rounded text-amber-600 focus:ring-amber-500" />
+            <span>علّم للمراجعة</span>
+          </label>
+        </div>
+
+        <!-- نص السؤال -->
+        <h3 id="questionText" class="text-lg sm:text-2xl font-extrabold text-slate-900 leading-relaxed mb-5">
+          ...
+        </h3>
+
+        <!-- شكل أو صورة توضيحية مرافقة للسؤال (عند الحاجة) -->
+        <div id="questionVisualContainer" class="hidden mb-6 p-4 rounded-2xl bg-slate-50 border border-slate-200 flex justify-center">
+        </div>
+
+        <!-- قائمة الخيارات -->
+        <div id="optionsContainer" class="space-y-3">
+        </div>
+
+        <!-- أزرار التنقل أسفل البطاقة -->
+        <div class="mt-8 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <button id="prevBtn" onclick="prevQuestion()" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm sm:text-base transition disabled:opacity-40 disabled:pointer-events-none flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+            <span>السابق</span>
+          </button>
+
+          <div class="flex items-center gap-2 sm:gap-3">
+            <button id="nextBtn" onclick="nextQuestion()" class="px-6 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm sm:text-base shadow-sm transition flex items-center gap-2">
+              <span>التالي</span>
+              <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+
+            <button id="submitExamBtn" onclick="promptSubmitExam()" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm sm:text-base shadow-sm transition flex items-center gap-2">
+              <span>إنهاء وتسليم الاختبار</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- خريطة التنقل السريع بين الأسئلة -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="text-xs font-bold text-slate-600">خريطة الأسئلة (اضغط للانتقال السريع):</span>
+          <div class="flex items-center gap-3 text-xs text-slate-500">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-teal-600 inline-block"></span> مُجاب</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> للمراجعة</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-200 inline-block"></span> غير مُجاب</span>
+          </div>
+        </div>
+        <div id="questionNavigatorGrid" class="grid grid-cols-5 sm:grid-cols-10 gap-2">
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. شاشة النتيجة والمراجعة التفصيلية -->
+    <section id="resultScreen" class="hidden space-y-6">
+      <!-- بطاقة النتيجة النهائية -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm text-center">
+        <div id="scoreBadgeCircle" class="w-24 h-24 mx-auto rounded-full flex flex-col items-center justify-center border-4 border-teal-500 bg-teal-50 text-teal-800 mb-4">
+          <span id="finalScoreText" class="text-2xl font-extrabold">18/20</span>
+          <span id="finalPercentText" class="text-xs font-bold">90%</span>
+        </div>
+
+        <h2 id="resultHeadline" class="text-2xl font-extrabold text-slate-900 mb-1">أداء ممتاز! جاهز للاختبار</h2>
+        <p id="resultSubtext" class="text-sm text-slate-500 mb-6">الوقت المستغرق: ٠٤:٣٢ دقيقة</p>
+
+        <!-- ملخص سريع -->
+        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mb-6">
+          <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-100">
+            <div id="correctCountBox" class="text-xl font-extrabold text-emerald-700">0</div>
+            <div class="text-xs font-bold text-emerald-600">إجابة صحيحة</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-rose-50 border border-rose-100">
+            <div id="wrongCountBox" class="text-xl font-extrabold text-rose-700">0</div>
+            <div class="text-xs font-bold text-rose-600">إجابة خاطئة</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-slate-100 border border-slate-200">
+            <div id="skippedCountBox" class="text-xl font-extrabold text-slate-700">0</div>
+            <div class="text-xs font-bold text-slate-600">غير مُجاب</div>
+          </div>
+        </div>
+
+        <!-- أزرار الانتقال للنموذج الثاني أو إعادة المحاولة -->
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button id="switchNextModelBtn" onclick="startNextModelFromResults()" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm sm:text-base shadow-sm transition">
+            انتقل إلى النموذج الثاني (٢٠ سؤالًا جديدًا)
+          </button>
+          <button id="retryWrongOnlyBtn" onclick="retryCurrentWrongOnly()" class="hidden px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm sm:text-base shadow-sm transition">
+            أعد حل الأسئلة الخاطئة فقط
+          </button>
+          <button onclick="returnHome()" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm sm:text-base transition">
+            العودة لقائمة النماذج
+          </button>
+        </div>
+      </div>
+
+      <!-- تصفية مراجعة الأسئلة -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h3 class="text-lg font-extrabold text-slate-900">مراجعة الإجابات التفصيلية</h3>
+        <div class="flex items-center gap-2 bg-white p-1 rounded-xl border border-slate-200">
+          <button onclick="filterReview('all')" id="filterAllBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white transition">الكل</button>
+          <button onclick="filterReview('wrong')" id="filterWrongBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 transition">الأخطاء فقط</button>
+          <button onclick="filterReview('correct')" id="filterCorrectBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 transition">الصحيحة</button>
+        </div>
+      </div>
+
+      <!-- قائمة بطاقات المراجعة -->
+      <div id="reviewListContainer" class="space-y-4">
+      </div>
+    </section>
+
+  </main>
+
+  <!-- نافذة حوار مخصصة (بديل alert / confirm) -->
+  <div id="customModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
+      <h4 id="modalTitle" class="text-lg font-extrabold text-slate-900 mb-2">تأكيد</h4>
+      <p id="modalMessage" class="text-sm text-slate-600 leading-relaxed mb-6">هل أنت متأكد؟</p>
+      <div class="flex items-center justify-end gap-3">
+        <button id="modalCancelBtn" onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+          تراجع
+        </button>
+        <button id="modalConfirmBtn" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm transition">
+          نعم، متأكد
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * بنك الأسئلة الكامل المستخرج بدقة من ملفي أوراق العمل:
+     * 1. الوحدة القرائية (44 سؤالًا: 22 اختيار من متعدد + 22 صح أو خطأ)
+     * 2. الوحدة الكتابية (44 سؤالًا: 22 اختيار من متعدد + 22 صح أو خطأ)
+     * المجموع = 88 سؤالًا مع الحلول المعتمدة والرسوم التوضيحية المبسطة.
+     */
+    const VISUALS = {
+      langMap1: `
+        <div class="flex flex-col items-center text-xs font-bold text-slate-700 gap-1.5">
+          <div class="px-4 py-1.5 rounded-lg bg-teal-100 border border-teal-300 text-teal-900">اللغة</div>
+          <div class="text-slate-400">↓ تتركب في</div>
+          <div class="px-4 py-1.5 rounded-lg bg-white border border-slate-300">أصوات ← كلمات ← جمل ← نصوص</div>
+        </div>
+      `,
+      langMap2: `
+        <div class="flex flex-col items-center text-xs font-bold text-slate-700 gap-2">
+          <div class="px-4 py-1 rounded-lg bg-pink-100 border border-pink-300 text-pink-900">جمل ➔ لها ➔ قواعد</div>
+          <div class="grid grid-cols-2 gap-4 text-center">
+            <div class="p-2 rounded-lg bg-white border border-slate-300">
+              <div class="text-pink-700 mb-1">تركيبية</div>
+              <div class="text-slate-400 text-[11px]">تمثل</div>
+              <div class="mt-1 px-2 py-0.5 bg-emerald-50 rounded">أساليب</div>
+            </div>
+            <div class="p-2 rounded-lg bg-white border border-slate-300">
+              <div class="text-pink-700 mb-1">إعرابية</div>
+              <div class="text-slate-400 text-[11px]">تمثل</div>
+              <div class="mt-1 px-2 py-0.5 bg-emerald-50 rounded">حركات الأواخر</div>
+            </div>
+          </div>
+        </div>
+      `,
+      ropeSticks: `
+        <div class="flex flex-col items-center text-xs font-bold text-slate-700 gap-1">
+          <div class="flex items-center gap-4">
+            <span class="px-2 py-1 bg-amber-100 rounded border border-amber-300">عصا ١</span>
+            <span class="text-teal-600 tracking-widest">➿➿➿ (حبل ملفوف لولبيًا)</span>
+            <span class="px-2 py-1 bg-amber-100 rounded border border-amber-300">عصا ٢</span>
+          </div>
+          <span class="text-[11px] text-slate-500 mt-1">تجربة مضاعفة القوة بلف الحبل بين عصوين</span>
+        </div>
+      `,
+      aviation: `
+        <div class="flex items-center gap-3 text-sm font-bold text-slate-700">
+          <span class="text-3xl">✈️</span>
+          <span>صورة توضيحية: قمرة قيادة طائرة وملاحون جويون (مجال الطيران)</span>
+        </div>
+      `,
+      saudiMap: `
+        <div class="flex items-center gap-3 text-sm font-bold text-slate-700">
+          <span class="text-3xl">🗺️</span>
+          <span>صورة توضيحية: خريطة تضاريس وحدود ومدن المملكة العربية السعودية</span>
+        </div>
+      `,
+      mechanic: `
+        <div class="flex items-center gap-3 text-sm font-bold text-slate-700">
+          <span class="text-3xl">🔧</span>
+          <span>صورة توضيحية: فني صيانة سيارات يفحص نظام الفرامل وناقل الحركة</span>
+        </div>
+      `,
+      readerWriter: `
+        <div class="flex items-center gap-3 text-sm font-bold text-slate-700">
+          <span class="text-3xl">✍️📖</span>
+          <span>عناصر الفعل القرائي: الكاتب ➔ النص ➔ القارئ</span>
+        </div>
+      `,
+      electromagnet: `
+        <div class="flex flex-col items-center text-xs font-bold text-slate-700 gap-1">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 bg-yellow-100 border border-yellow-400 rounded">🔋 بطارية</span>
+            <span>———</span>
+            <span class="px-2.5 py-1 bg-slate-200 border border-slate-400 rounded">🔩 مسمار ملفوف بسلك نحاسي</span>
+          </div>
+          <span class="text-[11px] text-slate-500 mt-1">تجربة المغناطيس الكهربائي والملف اللولبي</span>
+        </div>
+      `,
+      inductionBox: `
+        <div class="text-xs font-bold text-slate-700 space-y-1.5 text-center">
+          <div class="p-2 bg-white rounded-lg border border-slate-300">
+            • <b>كان</b> فعل ناسخ يرفع المبتدأ وينصب الخبر<br/>
+            • <b>أضحى</b> فعل ناسخ يرفع المبتدأ وينصب الخبر<br/>
+            • <b>أمسى</b> فعل ناسخ يرفع المبتدأ وينصب الخبر
+          </div>
+          <div class="text-teal-700">⬇ النتيجة العامة ⬇</div>
+          <div class="p-2 bg-teal-50 rounded-lg border border-teal-300 text-teal-900">
+            الأفعال الناسخة ترفع المبتدأ وتنصب الخبر
+          </div>
+        </div>
+      `,
+      deductionBox: `
+        <div class="text-xs font-bold text-slate-700 space-y-1.5 text-center">
+          <div class="p-2 bg-white rounded-lg border border-slate-300">
+            مقدمة كبرى: الأفعال الناسخة ترفع المبتدأ وتنصب الخبر<br/>
+            مقدمة صغرى: (أمسى) من الأفعال الناسخة
+          </div>
+          <div class="text-indigo-700">⬇ الاستنتاج ⬇</div>
+          <div class="p-2 bg-indigo-50 rounded-lg border border-indigo-300 text-indigo-900">
+            إذن (أمسى) يرفع المبتدأ وينصب الخبر
+          </div>
+        </div>
+      `,
+      analogyBox: `
+        <div class="text-xs font-bold text-slate-700 space-y-1.5 text-center">
+          <div class="p-2 bg-white rounded-lg border border-slate-300">
+            مثال مُسلّم بحكمه: (ما زال) يرفع المبتدأ وينصب الخبر لأنه من الأفعال الناسخة
+          </div>
+          <div class="text-amber-700">⬇ القياس على مثال مشابه في العلة ⬇</div>
+          <div class="p-2 bg-amber-50 rounded-lg border border-amber-300 text-amber-900">
+            ما حكم (ما دام)؟
+          </div>
+        </div>
+      `,
+      heart: `
+        <div class="flex items-center gap-3 text-sm font-bold text-slate-700">
+          <span class="text-3xl">🫀</span>
+          <span>صورة توضيحية: تشريح القلب البشري وحجراته والأوعية الدموية</span>
+        </div>
+      `,
+      volcano: `
+        <div class="flex items-center gap-3 text-sm font-bold text-slate-700">
+          <span class="text-3xl">🌋</span>
+          <span>صورة توضيحية: ثوران بركاني وخروج الحمم والغازات من باطن الأرض</span>
+        </div>
+      `,
+      lightning: `
+        <div class="flex items-center gap-3 text-sm font-bold text-slate-700">
+          <span class="text-3xl">⚡🌩️</span>
+          <span>صورة توضيحية: ظاهرة البرق والتفريغ الكهربائي في السحب</span>
+        </div>
+      `,
+      microscope: `
+        <div class="flex items-center gap-3 text-sm font-bold text-slate-700">
+          <span class="text-3xl">🔬</span>
+          <span>صورة توضيحية: باحث يجري تجربة علمية باستخدام المجهر في المختبر</span>
+        </div>
+      `
+    };
+
+    const QUESTION_BANK = [
+      // ==================== الوحدة القرائية: اختيار من متعدد (22 سؤالًا) ====================
+      {
+        id: 'R_MCQ_1',
+        unit: 'الوحدة القرائية',
+        type: 'mcq',
+        model: 'model1',
+        question: 'ما معنى كلمة (الأثير) في قولنا: «انتقل صوت المذيع عبر الأثير»؟',
+        options: [
+          'أثر الأقدام على الرمل',
+          'الصديق المفضل المقرب',
+          'الفضاء الذي تنتقل فيه الموجات',
+          'نوع من المعادن النفيسة'
+        ],
+        answer: 2,
+        explanation: 'الأثير في سياق البث الإذاعي والاتصالات هو الفضاء الذي تنتقل عبره الموجات الكهرومغناطيسية.'
+      },
+      {
+        id: 'R_MCQ_2',
+        unit: 'الوحدة القرائية',
+        type: 'mcq',
+        model: 'model1',
+        question: 'أي مما يلي يُعد من مؤشرات الدقة العلمية في النص؟',
+        options: [
+          'استخدام التعميمات الواسعة مثل (كل الناس)',
+          'عدم ذكر المصادر',
+          'خلو النص من التعميمات الواسعة واستخدام ألفاظ دقيقة',
+          'الاعتماد على الرأي الشخصي فقط دون أدلة'
+        ],
+        answer: 2,
+        explanation: 'الدقة العلمية تتطلب ألفاظًا محددة والابتعاد عن التعميمات المطلقة غير الدقيقة.'
+      },
+      {
+        id: 'R_MCQ_3',
+        unit: 'الوحدة القرائية',
+        type: 'mcq',
+        model: 'model1',
+        question: 'أي من الخيارات التالية يُعد من أمثلة (لغة المجال) في علم الأحياء؟',
+        options: [
+          'التضاريس، السهول، المناخ',
+          'الخلية، الأنسجة، التكاثر',
+          'المعادلات، القوانين، الرموز',
+          'الفاعل، المفعول به، الجملة الاسمية'
+        ],
+        answer: 1,
+        explanation: 'الخلية والأنسجة والتكاثر مصطلحات خاصة بعلم الأحياء، بينما البقية للجغرافيا والرياضيات والنحو.'
+      },
+      {
+        id: 'R_MCQ_4',
+        unit: 'الوحدة القرائية',
+        type: 'mcq',
+        model: 'model1',
+        question: 'على أي عملية تعتمد عملية تحليل النص الأدبي؛ لما فيها من تنظيم المعلومات تنظيمًا منطقيًا؟',
+        options: [
+          'الحفظ عن ظهر قلب',
+          'التلخيص',
+          'النسخ الحرفي للنص',
+          'ترجمة النص إلى لغة أخرى'
+        ],
+        answer: 1,
+        explanation: 'التلخيص ينظم المعلومات والأفكار الرئيسة في النص تنظيمًا منطقيًا يسهل تحليله.'
+      },
+      {
+        id: 'R_MCQ_5',
+        unit: 'الوحدة القرائية',
+        type: 'mcq',
+        model: 'model2',
+        question: 'أي الصفات الآتية تجعل البرهان في النص أقوى في إقناع القارئ وجذبه إلى تصديقه؟',
+        options: [
+          'اعتماده على التعميمات الواسعة',
+          'خلوه من ذكر مصادره',
+          'إكثاره من الصفات المادحة والذامة',
+          'قابليته للاختبار والتجريب'
+        ],
+        answer: 3,
+        explanation: 'البرهان العلمي القوي يكون قابلاً للاختبار والتجريب والتحقق من صحته.'
+      },
+      {
+        id: 'R_MCQ_6',
+        unit: 'الوحدة القرائية',
+        type: 'mcq',
+        model: 'model1',
+        question: 'القارئ الذي يحاول إصدار أحكام على مصداقية المقروء وحياديته واتساقه، والاستفادة منه في حل مشكلات جديدة، يمارس مستوى:',
+        options: [
+          'القراءة الآلية',
+          'القراءة الحرفية',
+          'القراءة التحليلية',
+          'القراءة النقدية والإبداعية'
+        ],
+        answer: 3,
+        explanation: 'إصدار الأحكام على المصداقية والحيادية وحل المشكلات الجديدة من مهارات القراءة النقدية والإبداعية.'
+      },
+      {
+        id: 'R_MCQ_7',
+        unit: 'الوحدة القرائية',
+        type: 'mcq',
+        model: 'model2',
+        question: 'يمثل الشكل الآتي جزءًا من خريطة مفاهيمية للغة. هذا النوع من الأشكال يعد من الأعراف الكتابية التي يلتزم بها النص، فأي الأعراف الآتية يمثله؟',
+        visual: VISUALS.langMap1,
+        options: [
+          'العناوين الرئيسة والجانبية',
+          'الكتابة في فقرات',
+          'الإبراز بتغيير لون الخط أو حجمه',
+          'الرسوم والجداول'
+        ],
+        answer: 3,
+        explanation: 'الخرائط المفاهيمية والمخططات التوضيحية تندرج تحت عرف (الرسوم والجداول).'
+      },
+      {
+        id: 'R_MCQ_8',
+        unit: 'الوحدة القرائية',
+        type: 'mcq',
+        model: 'model1',
+        question: 'ما المصطلح الذي يُطلق على مستوى القراءة الذي يهتم بـ (قراءة ما بين السطور)؟',
+        options: [
+          'القراءة الحرفية',
+          'القراءة التحليلية',
+          'القراءة النقدية',
+          'القراءة الإبداعية'
+        ],
+        answer: 1,
+        explanation: 'القراءة الحرفية = قراءة السطور، التحليلية = ما بين السطور، النقدية والإبداعية = ما وراء السطور.'
+      },
+      {
+        id: 'R_MCQ_9',
+        unit: 'الوحدة القرائية',
+        type: 'mcq',
+        model: 'model2',
+        question: 'ما الذي يمكّن الكاتب الخبير من فعله وفقًا لعناصر الفعل القرائي؟',
+        options: [
+          'إيصال الأفكار الصعبة إلى عامة القراء بأسلوب سهل',
+          'استخدام مصطلحات غريبة وصعبة الفهم',
+          'تجاهل ثقافة القارئ وميوله',
+          'الكتابة بدون التزام بالأعراف الكتابية'
+        ],
+        answer: 0,
+        explanation: 'الكاتب الخبير يراعي مستوى القارئ ويوصل الأفكار المعقدة بأسلوب واضح وميسر.'
+      },
+      {
+        id: 'R_MCQ_10',
+        unit: 'الوحدة القرائية',
+        type: 'mcq',
+        model: 'model1',
+        question: 'قرأت في مقال عن جائزة الملك فيصل العبارات الآتية، فأيُّها يمثل رأيًا للكاتب لا حقيقةً؟',
+        options: [
+          'خصصت مؤسسة الملك فيصل الخيرية جائزة عالمية باسم جائزة الملك فيصل.',
+          'أظنّ أن هذه الجائزة أعظم الجوائز أثرًا في خدمة الفكر الإنساني.',
+          'تركزت مجالات الجائزة في خدمة الإسلام والدراسات الإسلامية والأدب العربي والطب والعلوم.',
+          'تمنح الجائزة مكافأة للعلماء الذين يُثرون ببحوثهم الفكر الإنساني.'
+        ],
+        answer: 1,
+        explanation: 'وجود عبارة (أظن أن... أعظم) يعبر عن وجهة نظر شخصية وتقييم ذاتي وليس حقيقة مجردة.'
+      },
+      {
+        id: 'R_MCQ_11',
+        unit: 'الوحدة القرائية',
+        type: 'mcq',
+        model: 'model1',
+        question: 'ماذا نعني بـ (البنية المنطقية للنص)؟',
+        options: [
+          'استخدام العناوين الجانبية والإبراز',
+          'طريقة تنظيم الجمل والأفكار مثل السبب والنتيجة',
+          'معلومات القارئ المخزونة في ذهنه',
+          'المصطلحات الخاصة بكل علم'
+        ],
+        answer: 1,
+        explanation: 'البنية المنطقية هي العلاقات التي تربط الجمل والأفكار كالسبب والنتيجة، والتعليل، والمقارنة.'
+      },
+      {
+        id: 'R_MCQ_12',
+        unit: 'الوحدة القرائية',
+        type: 'mcq',
+        model: 'model2',
+        question: 'يمثل الشكل تجربةً يمسك فيها شخصان بعصوين متقابلين، ويلف شخص ثالث الحبل بينهما ثم يشدّ طرفه. تنفيذ هذه التجربة وفق خطواتها المكتوبة مرتبةً يدرب القارئ على مهارة قرائية هي:',
+        visual: VISUALS.ropeSticks,
+        options: [
+          'التعرف على ظلال الكلمة',
+          'تحليل شخصية الكاتب وبيئته',
+          'اتباع التعليمات',
+          'التمييز بين الحقيقة والرأي'
+        ],
+        answer: 2,
+        explanation: 'تنفيذ التجارب وفق خطوات مكتوبة متسلسلة يُعد تطبيقًا لمهارة (اتباع التعليمات).'
+      },
+      {
+        id: 'R_MCQ_13',
+        unit: 'الوحدة القرائية',
+        type: 'mcq',
+        model: 'model2',
+        question: 'عندما يقوم القارئ بفك الرموز البصرية فقط دون الوصول إلى المعنى، فإن هذا يُسمى:',
+        options: [
+          'القراءة الآلية',
+          'القراءة الحرفية',
+          'القراءة السريعة',
+          'القراءة التحليلية'
+        ],
+        answer: 0,
+        explanation: 'القراءة الآلية تقتصر على النطق البصري للحروف والكلمات دون فهم معانيها.'
+      },
+      {
+        id: 'R_MCQ_14',
+        unit: 'الوحدة القرائية',
+        type: 'mcq',
+        model: 'model2',
+        question: 'الصورة الآتية من مجال الطيران. قرأ طالب نصًا في هذا المجال فتعسر عليه فهمه، فما السبب الأقرب لذلك في ضوء محددات المعنى؟',
+        visual: VISUALS.aviation,
+        options: [
+          'لأن النص مكتوب في فقرات',
+          'لأنه لا يمتلك لغة هذا المجال المعرفي ومصطلحاته',
+          'لأن النص طويل كثير الصفحات',
+          'لأن الكاتب غير موضوعي في عرضه'
+        ],
+        answer: 1,
+        explanation: 'لكل مجال معرفي لغته ومصطلحاته الخاصة؛ وعدم معرفتها يعيق فهم النص.'
+      },
+      {
+        id: 'R_MCQ_15',
+        unit: 'الوحدة القرائية',
+        type: 'mcq',
+        model: 'model2',
+        question: 'أي من العناصر التالية يمثل (معلومات النص) كأحد حوامل المعنى؟',
+        options: [
+          'رؤى القارئ وأفكاره المسبقة',
+          'المعلومات والأفكار والمشاعر التي يعبر عنها النص',
+          'المخزون الثقافي لدى القارئ',
+          'البيئة المحيطة بالقارئ أثناء القراءة'
+        ],
+        answer: 1,
+        explanation: 'حوامل المعنى تشمل معلومات النص (ما يتضمنه النص نفسه) ومعلومات القارئ (مخزونه الذهني).'
+      },
+      {
+        id: 'R_MCQ_16',
+        unit: 'الوحدة القرائية',
+        type: 'mcq',
+        model: 'model2',
+        question: 'إذا كان الكاتب موضوعيًا في طرحه، فما النتيجة المتوقعة؟',
+        options: [
+          'سيعالج موضوعه بحيادية تامة',
+          'سيحظى بمصداقية عالية فقط لخبرته',
+          'سيستخدم لغة معقدة وغير مفهومة',
+          'سيعتمد على العاطفة فقط في طرحه'
+        ],
+        answer: 0,
+        explanation: 'الموضوعية تعني التجرد من الأهواء ومعالجة الموضوع بحيادية وإنصاف.'
+      },
+      {
+        id: 'R_MCQ_17',
+        unit: 'الوحدة القرائية',
+        type: 'mcq',
+        model: 'model2',
+        question: 'تُعرّف الحقيقة في مهارات القراءة النقدية بأنها:',
+        options: [
+          'معلومة صحيحة أو على الأقل يعتقد الكاتب أنها صحيحة',
+          'معلومة يشير الكاتب إلى أنها رأي شخصي له',
+          'استنتاج مبني على مقدمات ناقصة',
+          'عبارة تبدأ بـ (أظن) أو (أعتقد)'
+        ],
+        answer: 0,
+        explanation: 'الحقيقة معلومة مسلم بصحتها أو يقدمها الكاتب بوصفها معلومة صحيحة ثابتة.'
+      },
+      {
+        id: 'R_MCQ_18',
+        unit: 'الوحدة القرائية',
+        type: 'mcq',
+        model: 'model2',
+        question: '«قراءة السطور» اسم آخر يُطلق على مستوى القراءة الذي يعرف فيه القارئ مبنى المادة المقروءة وطريقة عرضها. هذا المستوى هو:',
+        options: [
+          'القراءة الحرفية',
+          'القراءة الآلية',
+          'القراءة التحليلية',
+          'القراءة النقدية'
+        ],
+        answer: 0,
+        explanation: 'القراءة الحرفية تُسمى قراءة السطور لأنها تلتزم بالمعلومات المصرح بها في النص.'
+      },
+      {
+        id: 'R_MCQ_19',
+        unit: 'الوحدة القرائية',
+        type: 'mcq',
+        model: 'model1',
+        question: 'أي من المهارات التالية تندرج تحت مستوى الفهم الحرفي؟',
+        options: [
+          'إصدار أحكام على مصداقية المقروء',
+          'التنبؤ بالأحداث',
+          'اتباع التعليمات',
+          'استخلاص نتائج غير مصرح بها'
+        ],
+        answer: 2,
+        explanation: 'اتباع التعليمات من مهارات الفهم الحرفي، بينما التنبؤ والاستخلاص من مهارات الفهم التحليلي.'
+      },
+      {
+        id: 'R_MCQ_20',
+        unit: 'الوحدة القرائية',
+        type: 'mcq',
+        model: 'model2',
+        question: 'أمامك خريطة وردت في كتاب عنوانه (جغرافية المملكة). ما الموضوعات التي تتوقع أن يبحثها هذا الكتاب؟',
+        visual: VISUALS.saudiMap,
+        options: [
+          'أنواع الطائرات ومراحل الإقلاع والهبوط',
+          'طرق العناية بنباتات الزينة المنزلية',
+          'حدود المملكة وتضاريسها ومناخها وأهم مدنها',
+          'تركيب الخلية ووظائف الأنسجة'
+        ],
+        answer: 2,
+        explanation: 'عنوان الكتاب والخريطة المرافقة يدلان على موضوعات الجغرافيا (الحدود والتضاريس والمناخ والمدن).'
+      },
+      {
+        id: 'R_MCQ_21',
+        unit: 'الوحدة القرائية',
+        type: 'mcq',
+        model: 'model2',
+        question: 'في التجربة الموضحة في الشكل الآتي يستطيع من يشدّ الحبل أن يلصق العصوين ببعضهما بكل سهولة مهما كانت قوة الممسكين بهما. ما العامل الذي تتضاعف به القوة في هذه التجربة؟',
+        visual: VISUALS.ropeSticks,
+        options: [
+          'زيادة عدد لفات الحبل بين العصوين',
+          'زيادة سمك الحبل',
+          'زيادة طول العصوين',
+          'زيادة عدد الممسكين بالعصوين'
+        ],
+        answer: 0,
+        explanation: 'كلما زاد عدد لفات الحبل حول العصوين تضاعفت القوة الميكانيكية (مبدأ البكرات).'
+      },
+      {
+        id: 'R_MCQ_22',
+        unit: 'الوحدة القرائية',
+        type: 'mcq',
+        model: 'model1',
+        question: 'الصورة الآتية تمثل مجالًا معرفيًا له ألفاظه ومصطلحاته الخاصة. أي المصطلحات الآتية ينتمي إلى لغة هذا المجال؟',
+        visual: VISUALS.mechanic,
+        options: [
+          'ناقل الحركة والفرامل',
+          'التضاريس والسهول',
+          'الخلية والأنسجة',
+          'المعادلات وطرق الحل'
+        ],
+        answer: 0,
+        explanation: 'الصورة لمجال ميكانيكا السيارات، ومصطلحاته هي ناقل الحركة والفرامل.'
+      },
+
+      // ==================== الوحدة القرائية: صح أو خطأ (22 سؤالًا) ====================
+      {
+        id: 'R_TF_1',
+        unit: 'الوحدة القرائية',
+        type: 'tf',
+        model: 'model2',
+        question: 'أسئلة الفهم التحليلي تتعلق بظاهر النص ومنطوقه والإجابة تكون مذكورة صراحة.',
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 1,
+        explanation: 'خطأ؛ هذه خصائص الفهم الحرفي، أما الفهم التحليلي فيتعلق بما بين السطور وغير المصرح به.'
+      },
+      {
+        id: 'R_TF_2',
+        unit: 'الوحدة القرائية',
+        type: 'tf',
+        model: 'model2',
+        question: 'يمثل الشكل الآتي تجربةً لُفّ فيها حبل لفًّا لولبيًا بين عصوين يمسك بهما شخصان.',
+        visual: VISUALS.ropeSticks,
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 0,
+        explanation: 'صح؛ الوصف يطابق التجربة الموضحة في الشكل تمامًا.'
+      },
+      {
+        id: 'R_TF_3',
+        unit: 'الوحدة القرائية',
+        type: 'tf',
+        model: 'model2',
+        question: 'من مؤشرات الدقة العلمية في النص خلوّه من التعميمات الواسعة التي لا يمكن أن تكون صحيحةً تمامًا، مثل: جميع الناس، وكل الكائنات.',
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 0,
+        explanation: 'صح؛ تجنب التعميمات المطلقة من أبرز سمات الكتابة العلمية الدقيقة.'
+      },
+      {
+        id: 'R_TF_4',
+        unit: 'الوحدة القرائية',
+        type: 'tf',
+        model: 'model1',
+        question: 'القراءة الآلية هي فك الرموز البصرية فقط دون الوصول إلى المعنى، كمن يقرأ لغةً يعرف رموزها ولا يعرف معجمها.',
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 0,
+        explanation: 'صح؛ هذا هو التعريف الدقيق للقراءة الآلية.'
+      },
+      {
+        id: 'R_TF_5',
+        unit: 'الوحدة القرائية',
+        type: 'tf',
+        model: 'model2',
+        question: 'عملية التحليل الفني للنص الأدبي تحتاج إلى جهد ووقت وخبرة وبحث.',
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 0,
+        explanation: 'صح؛ التحليل الأدبي العميق يتطلب تأملًا وخبرة وبحثًا.'
+      },
+      {
+        id: 'R_TF_6',
+        unit: 'الوحدة القرائية',
+        type: 'tf',
+        model: 'model1',
+        question: 'تتشابه البنية المعرفية للعلوم الإنسانية مع الرياضيات في الاعتماد كليًا على المعادلات والرموز.',
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 1,
+        explanation: 'خطأ؛ الرياضيات تعتمد على المعادلات والرموز، بينما العلوم الإنسانية تعتمد على المفاهيم والنظريات والأفكار.'
+      },
+      {
+        id: 'R_TF_7',
+        unit: 'الوحدة القرائية',
+        type: 'tf',
+        model: 'model2',
+        question: 'يظهر في الشكل الآتي أن الحبل مشدود بين العصوين بلفة واحدة فقط.',
+        visual: VISUALS.ropeSticks,
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 1,
+        explanation: 'خطأ؛ الحبل ملفوف عدة لفات لولبية لمضاعفة القوة.'
+      },
+      {
+        id: 'R_TF_8',
+        unit: 'الوحدة القرائية',
+        type: 'tf',
+        model: 'model2',
+        question: 'الأعراف الكتابية مثل العناوين والإبراز والتلخيص تساعد القارئ على فهم تنظيم النص.',
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 0,
+        explanation: 'صح؛ الأعراف الكتابية تسهل على القارئ متابعة النص وفهم بنيته.'
+      },
+      {
+        id: 'R_TF_9',
+        unit: 'الوحدة القرائية',
+        type: 'tf',
+        model: 'model2',
+        question: 'قراءة النص قراءة سريعة عجلى تعد تحليلًا للنص الأدبي.',
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 1,
+        explanation: 'خطأ؛ التحليل الأدبي يتطلب قراءة متأنية فاحصة لا قراءة عجلى.'
+      },
+      {
+        id: 'R_TF_10',
+        unit: 'الوحدة القرائية',
+        type: 'tf',
+        model: 'model1',
+        question: 'الرأي هو معلومة مُسلَّم بصحتها ولا يختلف عليها اثنان.',
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 1,
+        explanation: 'خطأ؛ هذا تعريف الحقيقة، أما الرأي فهو وجهة نظر شخصية قابلة للاتفاق والاختلاف.'
+      },
+      {
+        id: 'R_TF_11',
+        unit: 'الوحدة القرائية',
+        type: 'tf',
+        model: 'model2',
+        question: 'من مبادئ تحليل النص الأدبي تحديد موقع النص وجوه العام (المناسبة والبيئة).',
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 0,
+        explanation: 'صح؛ معرفة المناسبة والبيئة تساعد في فهم دلالات النص الأدبي.'
+      },
+      {
+        id: 'R_TF_12',
+        unit: 'الوحدة القرائية',
+        type: 'tf',
+        model: 'model2',
+        question: 'الاستشهاد على قضية بشاهد لا يثبتها دليل على قوة البرهان وسلامة مسار التفكير في النص.',
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 1,
+        explanation: 'خطأ؛ الاستشهاد بشاهد لا يثبت القضية يُعد خللًا في البرهان وعدم اتساق في التفكير.'
+      },
+      {
+        id: 'R_TF_13',
+        unit: 'الوحدة القرائية',
+        type: 'tf',
+        model: 'model1',
+        question: 'إذا كانت ألفاظ الكاتب مألوفة لدى القارئ، فإن فهمه للنص يكون أدق.',
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 0,
+        explanation: 'صح؛ أُلفة الألفاظ تيسر استيعاب المعنى بدقة.'
+      },
+      {
+        id: 'R_TF_14',
+        unit: 'الوحدة القرائية',
+        type: 'tf',
+        model: 'model2',
+        question: 'مصطلحات مجال الطيران هي نفسها مصطلحات مجال الأحياء؛ لأن المجالات المعرفية تشترك في ألفاظها كلها.',
+        visual: VISUALS.aviation,
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 1,
+        explanation: 'خطأ؛ لكل مجال معرفي مصطلحاته الخاصة به.'
+      },
+      {
+        id: 'R_TF_15',
+        unit: 'الوحدة القرائية',
+        type: 'tf',
+        model: 'model2',
+        question: 'معلومات القارئ هي المعلومات والأفكار والرؤى المخزونة في ذهنه حول الموضوع.',
+        visual: VISUALS.readerWriter,
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 0,
+        explanation: 'صح؛ هذا هو تعريف معلومات القارئ كأحد حوامل المعنى.'
+      },
+      {
+        id: 'R_TF_16',
+        unit: 'الوحدة القرائية',
+        type: 'tf',
+        model: 'model1',
+        question: 'يستطيع القارئ الحكم على عدم الاتساق في مسار التفكير إذا كانت النتيجة مبنية على مقدمات ناقصة أو مغايرة.',
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 0,
+        explanation: 'صح؛ من مهارات القارئ الناقد اكتشاف الخلل المنطقي بين المقدمات والنتائج.'
+      },
+      {
+        id: 'R_TF_17',
+        unit: 'الوحدة القرائية',
+        type: 'tf',
+        model: 'model2',
+        question: 'أسئلة الفهم التحليلي تكون إجابتها مذكورةً صراحةً في النص، وتكون إجابة القارئ عنها إما صحيحةً وإما خاطئةً.',
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 1,
+        explanation: 'خطأ؛ هذا ينطبق على أسئلة الفهم الحرفي.'
+      },
+      {
+        id: 'R_TF_18',
+        unit: 'الوحدة القرائية',
+        type: 'tf',
+        model: 'model2',
+        question: 'يدل الشكل الآتي على أن القواعد التركيبية للجملة تمثلها حركات الأواخر.',
+        visual: VISUALS.langMap2,
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 1,
+        explanation: 'خطأ؛ بحسب الشكل، القواعد التركيبية تمثل (الأساليب)، أما القواعد الإعرابية فتمثل (حركات الأواخر).'
+      },
+      {
+        id: 'R_TF_19',
+        unit: 'الوحدة القرائية',
+        type: 'tf',
+        model: 'model2',
+        question: 'تعتبر قراءة النص السريعة العجلى نوعًا من أنواع التحليل الأدبي العميق.',
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 1,
+        explanation: 'خطأ؛ القراءة العجلى تناقض التحليل الأدبي العميق.'
+      },
+      {
+        id: 'R_TF_20',
+        unit: 'الوحدة القرائية',
+        type: 'tf',
+        model: 'model2',
+        question: 'الشخص في الصورة يمثل عنصر الكاتب في الفعل القرائي، وإذا كان الكاتب خبيرًا في مجاله فإنه يحظى بمصداقية عالية لدى القراء.',
+        visual: VISUALS.readerWriter,
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 0,
+        explanation: 'صح؛ خبرة الكاتب وتخصصه يعززان مصداقيته.'
+      },
+      {
+        id: 'R_TF_21',
+        unit: 'الوحدة القرائية',
+        type: 'tf',
+        model: 'model2',
+        question: 'من مهارات الفهم التحليلي القدرة على التنبؤ بالأحداث واستنتاج الأفكار غير المصرح بها.',
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 0,
+        explanation: 'صح؛ التنبؤ والاستنتاج غير المصرح به من صميم الفهم التحليلي.'
+      },
+      {
+        id: 'R_TF_22',
+        unit: 'الوحدة القرائية',
+        type: 'tf',
+        model: 'model2',
+        question: 'القراءة النقدية والإبداعية تُسمى (قراءة ما وراء السطور).',
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 0,
+        explanation: 'صح؛ القراءة النقدية والإبداعية تتجاوز النص إلى الحكم والإنتاج الجديد (ما وراء السطور).'
+      },
+
+      // ==================== الوحدة الكتابية: اختيار من متعدد (22 سؤالًا) ====================
+      {
+        id: 'W_MCQ_1',
+        unit: 'الوحدة الكتابية',
+        type: 'mcq',
+        model: 'model2',
+        question: 'في التجربة المصورة لُفّ حول المسمار سلك معزول ووصل طرفاه ببطارية. فماذا يحدث للمسمار عند مرور التيار الكهربائي في السلك الملفوف؟',
+        visual: VISUALS.electromagnet,
+        options: [
+          'يصبح ممغنطًا فيجذب إليه القطع الحديدية الصغيرة',
+          'ينصهر المسمار بفعل حرارة التيار',
+          'يتوقف التيار الكهربائي عن المرور في السلك',
+          'يتحول المسمار إلى مادة عازلة للكهرباء'
+        ],
+        answer: 0,
+        explanation: 'مرور التيار الكهربائي في ملف لولبي حول قلب حديدي يولد مجالًا مغناطيسيًا فيتمغنط المسمار.'
+      },
+      {
+        id: 'W_MCQ_2',
+        unit: 'الوحدة الكتابية',
+        type: 'mcq',
+        model: 'model2',
+        question: 'ما الحكم العام الذي يمكن استقراؤه من الأمثلة الجزئية المعروضة في الشكل؟',
+        visual: VISUALS.inductionBox,
+        options: [
+          'الأفعال الناسخة لا تغير إعراب الجملة الاسمية',
+          'الأفعال الناسخة تنصب المبتدأ وترفع الخبر',
+          'الأفعال الناسخة تجزم الفعل المضارع',
+          'الأفعال الناسخة ترفع المبتدأ وتنصب الخبر'
+        ],
+        answer: 3,
+        explanation: 'باستقراء الأمثلة (كان، أضحى، أمسى) نصل للقاعدة العامة: الأفعال الناسخة ترفع المبتدأ وتنصب الخبر.'
+      },
+      {
+        id: 'W_MCQ_3',
+        unit: 'الوحدة الكتابية',
+        type: 'mcq',
+        model: 'model2',
+        question: 'أي مناهج الاستدلال المنطقي يمثله البرهان المعروض في الشكل؟',
+        visual: VISUALS.inductionBox,
+        options: [
+          'منهج الاستنتاج',
+          'منهج الاستقراء',
+          'التعريف بالمفهوم',
+          'منهج المماثلة أو القياس'
+        ],
+        answer: 1,
+        explanation: 'الانتقال من أمثلة جزئية متشابهة إلى حكم عام ينطبق عليها جميعًا هو منهج الاستقراء.'
+      },
+      {
+        id: 'W_MCQ_4',
+        unit: 'الوحدة الكتابية',
+        type: 'mcq',
+        model: 'model2',
+        question: 'أمامك صورة للقلب. تحديد مكوناته الأساسية وبيان العلاقات بين تلك المكونات ووصف ما يحدث فيها من عمليات، يقع في أي خطوة من خطوات وصف الظاهرة؟',
+        visual: VISUALS.heart,
+        options: [
+          'المنافع والأضرار',
+          'الأسباب والعوامل',
+          'حلل، واشرح',
+          'صنف وعرف'
+        ],
+        answer: 2,
+        explanation: 'بيان المكونات والعلاقات والعمليات الداخلية يقع ضمن خطوة (حلل، واشرح).'
+      },
+      {
+        id: 'W_MCQ_5',
+        unit: 'الوحدة الكتابية',
+        type: 'mcq',
+        model: 'model2',
+        question: 'ما هي الخطوة الأولى عند البدء في وصف ظاهرة علمية وفق الإجراءات المحددة في الدرس؟',
+        options: [
+          'تحليل الظاهرة وشرحها',
+          'تصنيف الظاهرة وتعريفها',
+          'ذكر الأسباب والعوامل',
+          'ذكر المنافع والأضرار'
+        ],
+        answer: 1,
+        explanation: 'الخطوة الأولى في وصف الظاهرة العلمية هي: صنف وعرف.'
+      },
+      {
+        id: 'W_MCQ_6',
+        unit: 'الوحدة الكتابية',
+        type: 'mcq',
+        model: 'model1',
+        question: 'ما هو المنهج الاستدلالي الذي ينتقل فيه الكاتب من ذكر أمثلة جزئية معينة للوصول إلى قاعدة عامة أو حكم شامل؟',
+        options: [
+          'منهج الاستقراء',
+          'منهج الاستنتاج',
+          'منهج القياس',
+          'منهج المماثلة'
+        ],
+        answer: 0,
+        explanation: 'منهج الاستقراء يبدأ بالجزئيات وينتهي بالقاعدة الكلية.'
+      },
+      {
+        id: 'W_MCQ_7',
+        unit: 'الوحدة الكتابية',
+        type: 'mcq',
+        model: 'model2',
+        question: 'عند التعريف بمجال علمي، أيُّ الأسئلة الآتية يجيب عنه مفتاح السؤال (من؟)؟',
+        options: [
+          'من أنشأ المجال؟ ومن أشهر علمائه؟',
+          'ما أقسام المجال الفرعية؟',
+          'ما المدلول اللغوي للمفهوم في أصل لغته؟',
+          'ما وظيفة المجال ودوره؟'
+        ],
+        answer: 0,
+        explanation: 'أداة الاستفهام (من؟) تُستخدم للسؤال عن العاقل: مؤسس المجال وأشهر علمائه.'
+      },
+      {
+        id: 'W_MCQ_8',
+        unit: 'الوحدة الكتابية',
+        type: 'mcq',
+        model: 'model2',
+        question: 'أردت أن تبرهن على صحة القضية الآتية: (تتأثر صحة الإنسان بنوع التغذية). أي الأدلة الآتية أنسب للبرهنة على هذه القضية؟',
+        options: [
+          'ذكر معنى كلمة (الغذاء) في المعجم',
+          'ذكر عدد الوجبات التي يتناولها الناس في اليوم',
+          'عرض نتائج دراسات طبية وحالات واقعية تغيرت صحة أصحابها بتغير نوع غذائهم',
+          'وصف أشكال الأطباق والأواني المستعملة في تقديم الطعام'
+        ],
+        answer: 2,
+        explanation: 'الدراسات الطبية والحالات الواقعية تقدم برهانًا علميًا وواقعيًا مباشرًا على القضية.'
+      },
+      {
+        id: 'W_MCQ_9',
+        unit: 'الوحدة الكتابية',
+        type: 'mcq',
+        model: 'model2',
+        question: 'ما الحكم الجديد الذي يُستنتج من المقدمتين المعروضتين في الشكل؟',
+        visual: VISUALS.deductionBox,
+        options: [
+          'إذن (أمسى) يرفع المبتدأ وينصب الخبر لأنه من الأفعال الناسخة',
+          'إذن الأفعال الناسخة كلها بمعنى (أمسى)',
+          'إذن (أمسى) ينصب المبتدأ ويرفع الخبر',
+          'إذن (أمسى) فعل جامد لا يعمل شيئًا في الجملة'
+        ],
+        answer: 0,
+        explanation: 'بتطبيق القاعدة الكبرى على (أمسى) نستنتج أن (أمسى) يرفع المبتدأ وينصب الخبر.'
+      },
+      {
+        id: 'W_MCQ_10',
+        unit: 'الوحدة الكتابية',
+        type: 'mcq',
+        model: 'model1',
+        question: 'أي من مناهج الاستدلال التالية يعتمد على وجود قاعدة كبرى ومقدمة صغرى للوصول إلى استنتاج حكم جديد؟',
+        options: [
+          'منهج الاستقراء',
+          'منهج الاستنتاج',
+          'منهج الملاحظة',
+          'منهج الوصف'
+        ],
+        answer: 1,
+        explanation: 'منهج الاستنتاج يقوم على مقدمة كبرى ومقدمة صغرى ثم استنتاج حكم جديد.'
+      },
+      {
+        id: 'W_MCQ_11',
+        unit: 'الوحدة الكتابية',
+        type: 'mcq',
+        model: 'model2',
+        question: 'الخطوة الأولى المنطقية عند بناء نص استدلالي للبرهنة على قضية ما هي:',
+        options: [
+          'البرهنة والإثبات',
+          'إصدار الحكم',
+          'التعريف بالموضوع أو المفهوم',
+          'الخاتمة'
+        ],
+        answer: 2,
+        explanation: 'خطوات بناء النص الاستدلالي: التعريف بالمفهوم ➔ إصدار الحكم ➔ البرهنة والإثبات.'
+      },
+      {
+        id: 'W_MCQ_12',
+        unit: 'الوحدة الكتابية',
+        type: 'mcq',
+        model: 'model1',
+        question: 'في درس البرهنة، يُعتبر الاستشهاد بالآيات القرآنية والأحاديث النبوية دليلًا من نوع:',
+        options: [
+          'التعريف بالمفهوم',
+          'الدليل الشرعي (النقل)',
+          'الملاحظة والاستقصاء',
+          'أمثلة مستمدة من الواقع'
+        ],
+        answer: 1,
+        explanation: 'الآيات القرآنية والأحاديث النبوية تُعد أدلة شرعية (نقلية).'
+      },
+      {
+        id: 'W_MCQ_13',
+        unit: 'الوحدة الكتابية',
+        type: 'mcq',
+        model: 'model2',
+        question: 'عند التعريف بمجال علمي، مفتاح السؤال (ما؟) يطلب من الكاتب أن يذكر:',
+        options: [
+          'من أنشأ المجال؟ ومن أشهر علمائه؟',
+          'كم عدد العاملين في هذا المجال؟',
+          'متى ظهر المجال؟ وأين نشأ؟',
+          'ما تعريف المجال؟ وما موضوعه؟ وما أقسامه؟'
+        ],
+        answer: 3,
+        explanation: 'السؤال بـ (ما؟) يحدد ماهية المجال وتعريفه وموضوعاته وأقسامه.'
+      },
+      {
+        id: 'W_MCQ_14',
+        unit: 'الوحدة الكتابية',
+        type: 'mcq',
+        model: 'model2',
+        question: 'عند وصف الظاهرة المصوّرة وصفًا علميًّا، فإن ذكر العوامل والظروف التي تسببت في نشأتها يقع في خطوة:',
+        visual: VISUALS.volcano,
+        options: [
+          'صنف وعرف',
+          'المنافع والأضرار',
+          'الأسباب والعوامل',
+          'حلل، واشرح'
+        ],
+        answer: 2,
+        explanation: 'العوامل والظروف المسببة للظاهرة تندرج تحت خطوة (الأسباب والعوامل).'
+      },
+      {
+        id: 'W_MCQ_15',
+        unit: 'الوحدة الكتابية',
+        type: 'mcq',
+        model: 'model2',
+        question: 'عند وصف تجربة علمية، في أي خطوة يتم تحديد المواصفات والقياسات والشروط الأساسية؟',
+        options: [
+          'التعريف',
+          'العمليات والخطوات',
+          'النتائج',
+          'الأدوات'
+        ],
+        answer: 3,
+        explanation: 'عند ذكر (الأدوات) في التجربة العلمية تُحدد مواصفاتها وقياساتها وشروطها.'
+      },
+      {
+        id: 'W_MCQ_16',
+        unit: 'الوحدة الكتابية',
+        type: 'mcq',
+        model: 'model2',
+        question: 'أي من الأسئلة التالية يُستخدم مفتاحًا للتعريف بالمجال العلمي وموضوعه وأقسامه؟',
+        options: [
+          'ما؟',
+          'كيف؟',
+          'لماذا؟',
+          'من؟'
+        ],
+        answer: 0,
+        explanation: '(ما؟) هو مفتاح التعريف بالمجال العلمي وموضوعه وأقسامه.'
+      },
+      {
+        id: 'W_MCQ_17',
+        unit: 'الوحدة الكتابية',
+        type: 'mcq',
+        model: 'model2',
+        question: 'استدل كاتب على قضيته بقوله: (اللغة رموز منطوقة ومكتوبة يعبر بها كل قوم عن أغراضهم). أي أنواع الأدلة والبراهين يمثله هذا الكلام؟',
+        options: [
+          'الملاحظة والاستقصاء',
+          'نقل الحكم إلى مثال مشابه في العلة',
+          'أمثلة مستمدة من الواقع',
+          'التعريف بالمفهوم'
+        ],
+        answer: 3,
+        explanation: 'الجملة تقدم تعريفًا محددًا لمفهوم (اللغة) كمنطلق للبرهنة.'
+      },
+      {
+        id: 'W_MCQ_18',
+        unit: 'الوحدة الكتابية',
+        type: 'mcq',
+        model: 'model2',
+        question: 'ما العنصر الذي يتم فيه ذكر علاقة الظاهرة بالإنسان وتأثيرها عليه؟',
+        options: [
+          'التعريف والتصنيف',
+          'التحليل والشرح',
+          'الأسباب والعوامل',
+          'المنافع والأضرار'
+        ],
+        answer: 3,
+        explanation: 'خطوة (المنافع والأضرار) توضح علاقة الظاهرة بالإنسان وتأثيرها الإيجابي أو السلبي عليه.'
+      },
+      {
+        id: 'W_MCQ_19',
+        unit: 'الوحدة الكتابية',
+        type: 'mcq',
+        model: 'model1',
+        question: 'عندما يقوم الكاتب بنقل الحكم من مثال مُسلَّم بصحته إلى مثال آخر مشابه له لوجود علة مشتركة بينهما، فإنه يستخدم منهج:',
+        options: [
+          'الاستقراء',
+          'الاستنتاج',
+          'القياس والمماثلة',
+          'التعريف بالمفهوم'
+        ],
+        answer: 2,
+        explanation: 'نقل الحكم لعلة مشتركة هو منهج القياس والمماثلة.'
+      },
+      {
+        id: 'W_MCQ_20',
+        unit: 'الوحدة الكتابية',
+        type: 'mcq',
+        model: 'model2',
+        question: 'وفقًا للنص المعدل في وصف مجال الفيزياء، بماذا يهتم هذا العلم لخدمة الإنسان؟',
+        options: [
+          'تسخير الظواهر الطبيعية',
+          'دراسة الأدب والتاريخ',
+          'حفظ النصوص القديمة',
+          'تصنيف الكائنات الحية فقط'
+        ],
+        answer: 0,
+        explanation: 'علم الفيزياء يدرس الظواهر الطبيعية ويسعى لتسخيرها لخدمة الإنسان.'
+      },
+      {
+        id: 'W_MCQ_21',
+        unit: 'الوحدة الكتابية',
+        type: 'mcq',
+        model: 'model2',
+        question: 'أمامك صورة ظاهرة طبيعية. في خطوة (صنّف وعرّف) من خطوات وصف الظاهرة، بأي الأنواع الآتية تُصنّف هذه الظاهرة؟',
+        visual: VISUALS.lightning,
+        options: [
+          'ظاهرة اجتماعية',
+          'ظاهرة فيزيائية',
+          'ظاهرة طبية',
+          'ظاهرة لغوية'
+        ],
+        answer: 1,
+        explanation: 'البرق ظاهرة طبيعية فيزيائية ناتجة عن التفريغ الكهربائي في الغلاف الجوي.'
+      },
+      {
+        id: 'W_MCQ_22',
+        unit: 'الوحدة الكتابية',
+        type: 'mcq',
+        model: 'model2',
+        question: 'قياسًا على المثال المعروض في الشكل، ما حكم (ما دام)؟ ولمَ كان كذلك؟',
+        visual: VISUALS.analogyBox,
+        options: [
+          'ترفع المبتدأ وتنصب الخبر لأنها من الأفعال الناسخة أيضًا',
+          'تنصب المبتدأ وترفع الخبر لأنها تخالف (ما زال) في العلة',
+          'تجزم الفعل المضارع لأنها من أدوات الشرط',
+          'لا تعمل شيئًا لأنها حرف لا فعل'
+        ],
+        answer: 0,
+        explanation: '(ما دام) من أخوات كان (الأفعال الناسخة) فتأخذ نفس الحكم لوجود العلة المشتركة.'
+      },
+
+      // ==================== الوحدة الكتابية: صح أو خطأ (22 سؤالًا) ====================
+      {
+        id: 'W_TF_1',
+        unit: 'الوحدة الكتابية',
+        type: 'tf',
+        model: 'model2',
+        question: 'عند وصف المجال العلمي، لا يُنصح بالتطرق إلى المدلول اللغوي للمفهوم في أصل لغته.',
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 1,
+        explanation: 'خطأ؛ يُنصح ببيان المدلول اللغوي للمفهوم في أصل لغته عند التعريف بالمجال العلمي.'
+      },
+      {
+        id: 'W_TF_2',
+        unit: 'الوحدة الكتابية',
+        type: 'tf',
+        model: 'model2',
+        question: 'في وصف التجربة العلمية يُبدأ بتحديد الأدوات قبل إعطاء تعريف علمي للظاهرة التي تريد إثباتها بالتجربة.',
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 1,
+        explanation: 'خطأ؛ يُبدأ أولًا بالتعريف العلمي للظاهرة المراد إثباتها، ثم الأدوات، فالخطوات، فالنتائج.'
+      },
+      {
+        id: 'W_TF_3',
+        unit: 'الوحدة الكتابية',
+        type: 'tf',
+        model: 'model2',
+        question: 'الظاهرة الطبيعية التي تمثلها الصورة تُصنّف ظاهرةً لغوية.',
+        visual: VISUALS.lightning,
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 1,
+        explanation: 'خطأ؛ البرق ظاهرة طبيعية فيزيائية وليست لغوية.'
+      },
+      {
+        id: 'W_TF_4',
+        unit: 'الوحدة الكتابية',
+        type: 'tf',
+        model: 'model2',
+        question: 'عند وصف أدوات التجربة العلمية التي يجريها الباحث في الصورة، يجب أن توضح مواصفات الأدوات وقياساتها وشروطها الأساسية.',
+        visual: VISUALS.microscope,
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 0,
+        explanation: 'صح؛ الدقة العلمية تقتضي ذكر مواصفات الأدوات وقياساتها وشروطها.'
+      },
+      {
+        id: 'W_TF_5',
+        unit: 'الوحدة الكتابية',
+        type: 'tf',
+        model: 'model2',
+        question: 'المنهج المعروض في الشكل يبدأ بقاعدة كبرى عامة، ثم يعطي قاعدة صغرى منتمية إليها، ثم يستنتج من بينهما حكمًا جديدًا؛ وهو منهج الاستقراء.',
+        visual: VISUALS.deductionBox,
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 1,
+        explanation: 'خطأ؛ هذا تعريف (منهج الاستنتاج) وليس الاستقراء.'
+      },
+      {
+        id: 'W_TF_6',
+        unit: 'الوحدة الكتابية',
+        type: 'tf',
+        model: 'model2',
+        question: 'تبدأ الخطوتان المعروضتان في الشكل بقاعدة كبرى عامة، ثم تنتقلان منها إلى الحكم على مثال جزئي منتمٍ إليها.',
+        visual: VISUALS.inductionBox,
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 1,
+        explanation: 'خطأ؛ الشكل يعرض منهج الاستقراء الذي يبدأ بالأمثلة الجزئية ثم يصدر حكمًا عامًا.'
+      },
+      {
+        id: 'W_TF_7',
+        unit: 'الوحدة الكتابية',
+        type: 'tf',
+        model: 'model2',
+        question: 'بدأ البرهان المعروض في الشكل بأمثلة جزئية تتشابه في الحكم والعلة، ثم انتهى إلى حكم عام ينطبق عليها جميعًا.',
+        visual: VISUALS.inductionBox,
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 0,
+        explanation: 'صح؛ هذا هو مسار البرهان بالاستقراء.'
+      },
+      {
+        id: 'W_TF_8',
+        unit: 'الوحدة الكتابية',
+        type: 'tf',
+        model: 'model2',
+        question: 'التفسير العلمي لتجربة المغناطيس الكهربائي هو أن التيار يولد حوله مجالًا مغناطيسيًا مشابهًا للمجالات الناشئة من المغانط الطبيعية.',
+        visual: VISUALS.electromagnet,
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 0,
+        explanation: 'صح؛ مرور التيار الكهربائي يولد مجالًا مغناطيسيًا.'
+      },
+      {
+        id: 'W_TF_9',
+        unit: 'الوحدة الكتابية',
+        type: 'tf',
+        model: 'model1',
+        question: 'وصف الظاهرة وصفًا علميًا لا يتطلب ذكر العوامل والظروف التي قد تغير فيها.',
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 1,
+        explanation: 'خطأ؛ ذكر الأسباب والعوامل والظروف المؤثرة خطوة أساسية في وصف الظاهرة.'
+      },
+      {
+        id: 'W_TF_10',
+        unit: 'الوحدة الكتابية',
+        type: 'tf',
+        model: 'model2',
+        question: 'السؤال بـ (كيف) في الوصف العلمي يستهدف توضيح كيفية عمل الأشياء وطريقتها.',
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 0,
+        explanation: 'صح؛ (كيف) تسأل عن الطريقة والآلية.'
+      },
+      {
+        id: 'W_TF_11',
+        unit: 'الوحدة الكتابية',
+        type: 'tf',
+        model: 'model2',
+        question: 'وصف المجال العلمي وصفًا علميًا يكتفي بذكر تعريفه دون بيان أقسامه الفرعية ولا أشهر علمائه ولا وظيفته ودوره.',
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 1,
+        explanation: 'خطأ؛ الوصف العلمي الشامل للمجال يذكر التعريف والأقسام وأشهر العلماء والوظيفة والدور.'
+      },
+      {
+        id: 'W_TF_12',
+        unit: 'الوحدة الكتابية',
+        type: 'tf',
+        model: 'model1',
+        question: 'منهج القياس يتطلب وجود علة مشتركة بين المثال الأصلي والمثال الجديد لنقل الحكم إليه.',
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 0,
+        explanation: 'صح؛ العلة المشتركة هي أساس القياس والمماثلة.'
+      },
+      {
+        id: 'W_TF_13',
+        unit: 'الوحدة الكتابية',
+        type: 'tf',
+        model: 'model2',
+        question: 'الاستنتاج هو استنباط حكم أو قاعدة جديدة من بين مقدمتين (كبرى وصغرى).',
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 0,
+        explanation: 'صح؛ هذا هو تعريف منهج الاستنتاج.'
+      },
+      {
+        id: 'W_TF_14',
+        unit: 'الوحدة الكتابية',
+        type: 'tf',
+        model: 'model2',
+        question: 'الخطوتان: (ذكر المثال المسلم بحكمه مع بيان علة الحكم ➔ نقل الحكم إلى مثال آخر مشابه له في العلة) هما خطوتا منهج المماثلة أو القياس.',
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 0,
+        explanation: 'صح؛ هاتان هما خطوتا منهج القياس والمماثلة.'
+      },
+      {
+        id: 'W_TF_15',
+        unit: 'الوحدة الكتابية',
+        type: 'tf',
+        model: 'model2',
+        question: 'يقوم منهج المماثلة أو القياس على نقل الحكم إلى مثال آخر يخالف المثال الأول في العلة.',
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 1,
+        explanation: 'خطأ؛ يشترط أن يوافقه ويشابهه في العلة لا أن يخالفه.'
+      },
+      {
+        id: 'W_TF_16',
+        unit: 'الوحدة الكتابية',
+        type: 'tf',
+        model: 'model2',
+        question: 'من خطوات وصف التجربة العلمية ترتيب الخطوات التي يجب اتباعها والتقيد بها.',
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 0,
+        explanation: 'صح؛ الترتيب التسلسلي للخطوات ضروري لنجاح التجربة العلمية.'
+      },
+      {
+        id: 'W_TF_17',
+        unit: 'الوحدة الكتابية',
+        type: 'tf',
+        model: 'model2',
+        question: 'من عناصر وصف المجال العلمي التعريف بالمدلول اللغوي للمفهوم في أصل لغته.',
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 0,
+        explanation: 'صح؛ البدء بالمدلول اللغوي ثم الاصطلاحي من عناصر وصف المجال العلمي.'
+      },
+      {
+        id: 'W_TF_18',
+        unit: 'الوحدة الكتابية',
+        type: 'tf',
+        model: 'model2',
+        question: 'بحسب التفسير العلمي للتجربة المصوّرة، يمكن الحصول على مجال مغناطيسي أقوى بزيادة عدد لفات السلك وزيادة شدة التيار المار فيه.',
+        visual: VISUALS.electromagnet,
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 0,
+        explanation: 'صح؛ تزداد قوة المغناطيس الكهربائي بزيادة عدد اللفات وشدة التيار.'
+      },
+      {
+        id: 'W_TF_19',
+        unit: 'الوحدة الكتابية',
+        type: 'tf',
+        model: 'model2',
+        question: 'استخدام قصص (أطفال الغابة) لإثبات أن اللغة تُكتسب من المجتمع يُعد برهانًا يعتمد على أمثلة مستمدة من الواقع.',
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 0,
+        explanation: 'صح؛ هذا برهان بالأمثلة الواقعية المشاهدة.'
+      },
+      {
+        id: 'W_TF_20',
+        unit: 'الوحدة الكتابية',
+        type: 'tf',
+        model: 'model1',
+        question: 'في الكتابة العلمية، لا يُشترط تقديم أدلة أو براهين لدعم الأحكام والآراء.',
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 1,
+        explanation: 'خطأ؛ الكتابة العلمية تقوم أساسًا على الدليل والبرهان.'
+      },
+      {
+        id: 'W_TF_21',
+        unit: 'الوحدة الكتابية',
+        type: 'tf',
+        model: 'model2',
+        question: 'منهج الاستقراء يبدأ بذكر قاعدة عامة ثم يطبقها على أمثلة جزئية.',
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 1,
+        explanation: 'خطأ؛ هذا منهج الاستنتاج، أما الاستقراء فيعكس ذلك (من الجزء إلى الكل).'
+      },
+      {
+        id: 'W_TF_22',
+        unit: 'الوحدة الكتابية',
+        type: 'tf',
+        model: 'model2',
+        question: 'من خطوات بناء النص الاستدلالي أن يبدأ الكاتب بالتعريف بالمفهوم، ثم يصدر الحكم، ثم يبرهن عليه ويثبته.',
+        options: ['صح (✔)', 'خطأ (✖)'],
+        answer: 0,
+        explanation: 'صح؛ هذا هو الترتيب المنطقي لبناء النص الاستدلالي.'
+      }
+    ];
+
+    // تحديد 20 سؤالًا متوازنًا للنموذج الأول و20 سؤالًا مختلفًا تمامًا للنموذج الثاني
+    const MODEL_1_IDS = [
+      'R_MCQ_1', 'R_MCQ_2', 'R_MCQ_3', 'R_MCQ_4', 'R_MCQ_6', 'R_MCQ_8',
+      'R_MCQ_10', 'R_MCQ_11', 'R_MCQ_19', 'R_MCQ_22',
+      'W_MCQ_6', 'W_MCQ_10', 'W_MCQ_12', 'W_MCQ_19',
+      'R_TF_4', 'R_TF_6', 'R_TF_10', 'R_TF_13', 'R_TF_16', 'W_TF_9'
+    ];
+
+    const MODEL_2_IDS = [
+      'R_MCQ_5', 'R_MCQ_7', 'R_MCQ_9', 'R_MCQ_12', 'R_MCQ_13', 'R_MCQ_14',
+      'R_MCQ_15', 'R_MCQ_16', 'R_MCQ_17', 'R_MCQ_18', 'R_MCQ_20', 'R_MCQ_21',
+      'W_MCQ_1', 'W_MCQ_2', 'W_MCQ_3', 'W_MCQ_4', 'W_MCQ_5', 'W_MCQ_7',
+      'W_MCQ_8', 'W_MCQ_9'
+    ];
+
+    // حالة التطبيق
+    let currentExamMode = 'model1';
+    let currentQuestions = [];
+    let currentIndex = 0;
+    let userAnswers = {};
+    let flaggedQuestions = new Set();
+    let timerInterval = null;
+    let secondsRemaining = 20 * 60;
+    let elapsedSeconds = 0;
+    let modalConfirmCallback = null;
+
+    // تحميل الإحصائيات المحفوظة عند بدء الصفحة
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('totalBankCount').textContent = `${QUESTION_BANK.length} سؤالًا`;
+      updateHomeStats();
+    });
+
+    function getSavedStats() {
+      try {
+        return JSON.parse(localStorage.getItem('kifayat2_stats') || '{"examsCompleted":0,"missedIds":[]}');
+      } catch {
+        return { examsCompleted: 0, missedIds: [] };
+      }
+    }
+
+    function saveStats(stats) {
+      try {
+        localStorage.setItem('kifayat2_stats', JSON.stringify(stats));
+      } catch (e) {
+        console.warn('Local storage unavailable', e);
+      }
+    }
+
+    function updateHomeStats() {
+      const stats = getSavedStats();
+      const banner = document.getElementById('statsBanner');
+      const summary = document.getElementById('statsSummaryText');
+      const missedBtn = document.getElementById('practiceMissedHomeBtn');
+      const missedBadge = document.getElementById('missedCountBadge');
+
+      if (stats.examsCompleted > 0 || (stats.missedIds && stats.missedIds.length > 0)) {
+        banner.classList.remove('hidden');
+        summary.textContent = `أتممت ${stats.examsCompleted} اختبارًا تجريبيًا حتى الآن.`;
+        if (stats.missedIds && stats.missedIds.length > 0) {
+          missedBtn.classList.remove('hidden');
+          missedBadge.textContent = stats.missedIds.length;
+        } else {
+          missedBtn.classList.add('hidden');
+        }
+      }
+    }
+
+    // خلط مصفوفة عشوائيًا
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // بدء الاختبار حسب النوع المختار
+    function startExam(mode, customQuestionList = null) {
+      currentExamMode = mode;
+      currentIndex = 0;
+      userAnswers = {};
+      flaggedQuestions.clear();
+      elapsedSeconds = 0;
+
+      if (customQuestionList) {
+        currentQuestions = customQuestionList;
+      } else if (mode === 'model1') {
+        currentQuestions = MODEL_1_IDS.map(id => QUESTION_BANK.find(q => q.id === id)).filter(Boolean);
+        document.getElementById('examBadgeTitle').textContent = 'النموذج الأول (١)';
+      } else if (mode === 'model2') {
+        currentQuestions = MODEL_2_IDS.map(id => QUESTION_BANK.find(q => q.id === id)).filter(Boolean);
+        document.getElementById('examBadgeTitle').textContent = 'النموذج الثاني (٢)';
+      } else if (mode === 'random') {
+        currentQuestions = shuffleArray(QUESTION_BANK).slice(0, 20);
+        document.getElementById('examBadgeTitle').textContent = 'اختبار عشوائي متجدد';
+      } else if (mode === 'all') {
+        currentQuestions = [...QUESTION_BANK];
+        document.getElementById('examBadgeTitle').textContent = 'الاختبار الشامل (٨٨ سؤالًا)';
+      }
+
+      // ضبط المؤقت (دقيقة لكل سؤال)
+      secondsRemaining = currentQuestions.length * 60;
+      startTimer();
+
+      // تبديل الشاشات
+      document.getElementById('homeScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('examScreen').classList.remove('hidden');
+      document.getElementById('examHeaderControls').classList.remove('hidden');
+
+      renderNavigator();
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startMissedPractice() {
+      const stats = getSavedStats();
+      const missedList = QUESTION_BANK.filter(q => stats.missedIds.includes(q.id));
+      if (missedList.length === 0) return;
+      document.getElementById('examBadgeTitle').textContent = 'تدريب على الأخطاء السابقة';
+      startExam('missed', missedList);
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        elapsedSeconds++;
+        if (secondsRemaining > 0) {
+          secondsRemaining--;
+          updateTimerDisplay();
+        } else {
+          clearInterval(timerInterval);
+          finishExam();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(secondsRemaining / 60);
+      const secs = secondsRemaining % 60;
+      const el = document.getElementById('timerDisplay');
+      el.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      if (secondsRemaining <= 60) {
+        el.classList.add('text-rose-600');
+      } else {
+        el.classList.remove('text-rose-600');
+      }
+    }
+
+    // عرض السؤال الحالي
+    function renderQuestion() {
+      const q = currentQuestions[currentIndex];
+      const total = currentQuestions.length;
+
+      document.getElementById('currentQNum').textContent = currentIndex + 1;
+      document.getElementById('totalQNum').textContent = total;
+      document.getElementById('questionUnitTag').textContent = q.unit;
+      document.getElementById('questionTypeLabel').textContent =
+        q.type === 'mcq' ? 'السؤال الأول: اختر الإجابة الصحيحة' : 'السؤال الثاني: ضع علامة صح أو خطأ';
+      document.getElementById('questionText').textContent = `${currentIndex + 1}- ${q.question}`;
+
+      // تحديث شريط التقدم وعدد الأسئلة المجابة
+      const answeredCount = Object.keys(userAnswers).length;
+      document.getElementById('answeredCount').textContent = answeredCount;
+      const pct = Math.round(((currentIndex + 1) / total) * 100);
+      document.getElementById('progressBar').style.width = `${pct}%`;
+
+      // حالة زر التعليم للمراجعة
+      document.getElementById('flagCheckbox').checked = flaggedQuestions.has(currentIndex);
+
+      // الشكل التوضيحي إن وجد
+      const visualBox = document.getElementById('questionVisualContainer');
+      if (q.visual) {
+        visualBox.innerHTML = q.visual;
+        visualBox.classList.remove('hidden');
+      } else {
+        visualBox.innerHTML = '';
+        visualBox.classList.add('hidden');
+      }
+
+      // بناء الخيارات
+      const optionsContainer = document.getElementById('optionsContainer');
+      optionsContainer.innerHTML = '';
+      const arabicLetters = ['أ', 'ب', 'ج', 'د'];
+
+      q.options.forEach((optText, idx) => {
+        const isSelected = userAnswers[currentIndex] === idx;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectOption(idx);
+
+        btn.className = `option-card w-full text-right p-4 rounded-2xl border-2 flex items-center gap-3.5 ${
+          isSelected
+            ? 'border-teal-600 bg-teal-50/70 text-teal-950 shadow-xs'
+            : 'border-slate-200 bg-white hover:border-teal-300 hover:bg-slate-50 text-slate-800'
+        }`;
+
+        const badge = q.type === 'mcq' ? arabicLetters[idx] : (idx === 0 ? '✔' : '✖');
+        btn.innerHTML = `
+          <span class="w-9 h-9 shrink-0 rounded-xl flex items-center justify-center font-extrabold text-sm ${
+            isSelected ? 'bg-teal-600 text-white' : 'bg-slate-100 text-slate-600'
+          }">
+            ${badge}
+          </span>
+          <span class="font-bold text-base sm:text-lg leading-snug">${optText}</span>
+        `;
+        optionsContainer.appendChild(btn);
+      });
+
+      // تحديث أزرار التنقل
+      document.getElementById('prevBtn').disabled = currentIndex === 0;
+      const nextBtn = document.getElementById('nextBtn');
+      if (currentIndex === total - 1) {
+        nextBtn.classList.add('hidden');
+      } else {
+        nextBtn.classList.remove('hidden');
+      }
+
+      renderNavigator();
+    }
+
+    function selectOption(optionIndex) {
+      userAnswers[currentIndex] = optionIndex;
+      renderQuestion();
+    }
+
+    function toggleFlag() {
+      if (flaggedQuestions.has(currentIndex)) {
+        flaggedQuestions.delete(currentIndex);
+      } else {
+        flaggedQuestions.add(currentIndex);
+      }
+      renderNavigator();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < currentQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      currentIndex = idx;
+      renderQuestion();
+    }
+
+    // رسم شبكة التنقل بين الأسئلة
+    function renderNavigator() {
+      const grid = document.getElementById('questionNavigatorGrid');
+      grid.innerHTML = '';
+
+      currentQuestions.forEach((_, idx) => {
+        const isCurrent = idx === currentIndex;
+        const isAnswered = userAnswers[idx] !== undefined;
+        const isFlagged = flaggedQuestions.has(idx);
+
+        let bgClass = 'bg-slate-100 text-slate-600 border-slate-200';
+        if (isFlagged) {
+          bgClass = 'bg-amber-100 text-amber-900 border-amber-400';
+        } else if (isAnswered) {
+          bgClass = 'bg-teal-600 text-white border-teal-600';
+        }
+
+        const ringClass = isCurrent ? 'ring-2 ring-offset-2 ring-slate-900 font-extrabold' : 'font-bold';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = idx + 1;
+        btn.onclick = () => jumpToQuestion(idx);
+        btn.className = `h-9 rounded-xl border text-xs transition ${bgClass} ${ringClass}`;
+        grid.appendChild(btn);
+      });
+    }
+
+    // نافذة تأكيد التسليم
+    function promptSubmitExam() {
+      const total = currentQuestions.length;
+      const answered = Object.keys(userAnswers).length;
+      const unanswered = total - answered;
+
+      const msg = unanswered > 0
+        ? `أجبت على ${answered} من أصل ${total} سؤالًا، ويتبقى ${unanswered} سؤالًا بدون إجابة. هل تريد إنهاء الاختبار وعرض النتيجة؟`
+        : `أحسنت! أجبت على جميع الأسئلة (${total}/${total}). هل تريد تسليم الاختبار وعرض درجتك الآن؟`;
+
+      openModal('تسليم الاختبار التجريبي', msg, finishExam);
+    }
+
+    function confirmReturnHome() {
+      openModal('العودة للقائمة الرئيسية', 'سيتم إيقاف الاختبار الحالي والعودة إلى اختيار النماذج. هل تريد المتابعة؟', returnHome);
+    }
+
+    function returnHome() {
+      clearInterval(timerInterval);
+      document.getElementById('examScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('examHeaderControls').classList.add('hidden');
+      document.getElementById('homeScreen').classList.remove('hidden');
+      updateHomeStats();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // التصحيح وحساب الدرجة وعرض شاشة النتائج
+    function finishExam() {
+      clearInterval(timerInterval);
+
+      let correctCount = 0;
+      let wrongCount = 0;
+      let skippedCount = 0;
+      const currentMissedIds = [];
+
+      currentQuestions.forEach((q, idx) => {
+        const userAns = userAnswers[idx];
+        if (userAns === undefined) {
+          skippedCount++;
+          currentMissedIds.push(q.id);
+        } else if (userAns === q.answer) {
+          correctCount++;
+        } else {
+          wrongCount++;
+          currentMissedIds.push(q.id);
+        }
+      });
+
+      // تحديث الإحصائيات المحفوظة
+      const stats = getSavedStats();
+      stats.examsCompleted = (stats.examsCompleted || 0) + 1;
+      const prevMissed = new Set(stats.missedIds || []);
+      currentQuestions.forEach((q, idx) => {
+        if (userAnswers[idx] === q.answer) {
+          prevMissed.delete(q.id);
+        } else {
+          prevMissed.add(q.id);
+        }
+      });
+      stats.missedIds = Array.from(prevMissed);
+      saveStats(stats);
+
+      const total = currentQuestions.length;
+      const percent = Math.round((correctCount / total) * 100);
+
+      document.getElementById('finalScoreText').textContent = `${correctCount}/${total}`;
+      document.getElementById('finalPercentText').textContent = `${percent}%`;
+      document.getElementById('correctCountBox').textContent = correctCount;
+      document.getElementById('wrongCountBox').textContent = wrongCount;
+      document.getElementById('skippedCountBox').textContent = skippedCount;
+
+      const mins = Math.floor(elapsedSeconds / 60);
+      const secs = elapsedSeconds % 60;
+      document.getElementById('resultSubtext').textContent =
+        `الوقت المستغرق: ${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')} دقيقة`;
+
+      const circle = document.getElementById('scoreBadgeCircle');
+      const headline = document.getElementById('resultHeadline');
+
+      if (percent >= 85) {
+        circle.className = 'w-24 h-24 mx-auto rounded-full flex flex-col items-center justify-center border-4 border-emerald-500 bg-emerald-50 text-emerald-800 mb-4';
+        headline.textContent = 'ممتاز جدًا! مستعد للاختبار غدًا بإذن الله';
+      } else if (percent >= 65) {
+        circle.className = 'w-24 h-24 mx-auto rounded-full flex flex-col items-center justify-center border-4 border-amber-500 bg-amber-50 text-amber-800 mb-4';
+        headline.textContent = 'جيد جدًا! راجع الأخطاء البسيطة لترفع درجتك';
+      } else {
+        circle.className = 'w-24 h-24 mx-auto rounded-full flex flex-col items-center justify-center border-4 border-rose-500 bg-rose-50 text-rose-800 mb-4';
+        headline.textContent = 'محاولة جيدة! راجع الإجابات الصحيحة وجرّب مرة أخرى';
+      }
+
+      // زر الانتقال للنموذج التالي
+      const switchBtn = document.getElementById('switchNextModelBtn');
+      if (currentExamMode === 'model1') {
+        switchBtn.textContent = 'انتقل إلى النموذج الثاني (٢٠ سؤالًا جديدًا)';
+      } else if (currentExamMode === 'model2') {
+        switchBtn.textContent = 'توليد اختبار عشوائي ثالث (٢٠ سؤالًا)';
+      } else {
+        switchBtn.textContent = 'ابدأ اختبارًا عشوائيًا جديدًا (٢٠ سؤالًا)';
+      }
+
+      // زر إعادة حل الأخطاء فقط
+      const retryWrongBtn = document.getElementById('retryWrongOnlyBtn');
+      if (currentMissedIds.length > 0) {
+        retryWrongBtn.classList.remove('hidden');
+      } else {
+        retryWrongBtn.classList.add('hidden');
+      }
+
+      // تبديل الشاشات وعرض المراجعة
+      document.getElementById('examScreen').classList.add('hidden');
+      document.getElementById('examHeaderControls').classList.add('hidden');
+      document.getElementById('resultScreen').classList.remove('hidden');
+
+      filterReview('all');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startNextModelFromResults() {
+      if (currentExamMode === 'model1') {
+        startExam('model2');
+      } else {
+        startExam('random');
+      }
+    }
+
+    function retryCurrentWrongOnly() {
+      const wrongQuestions = currentQuestions.filter((q, idx) => userAnswers[idx] !== q.answer);
+      if (wrongQuestions.length === 0) return;
+      document.getElementById('examBadgeTitle').textContent = 'إعادة حل الأخطاء';
+      startExam('retryWrong', wrongQuestions);
+    }
+
+    // تصفية وعرض بطاقات مراجعة الأسئلة
+    function filterReview(filterType) {
+      ['all', 'wrong', 'correct'].forEach(type => {
+        const btn = document.getElementById(`filter${type.charAt(0).toUpperCase() + type.slice(1)}Btn`);
+        if (type === filterType) {
+          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white transition';
+        } else {
+          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 transition';
+        }
+      });
+
+      const container = document.getElementById('reviewListContainer');
+      container.innerHTML = '';
+
+      currentQuestions.forEach((q, idx) => {
+        const userAns = userAnswers[idx];
+        const isCorrect = userAns === q.answer;
+
+        if (filterType === 'wrong' && isCorrect) return;
+        if (filterType === 'correct' && !isCorrect) return;
+
+        const card = document.createElement('div');
+        card.className = `bg-white rounded-2xl p-5 border-2 ${
+          isCorrect ? 'border-emerald-200' : 'border-rose-200'
+        } shadow-xs`;
+
+        const statusBadge = isCorrect
+          ? '<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">إجابة صحيحة ✔</span>'
+          : (userAns === undefined
+              ? '<span class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 text-xs font-extrabold">لم يُجب عنه</span>'
+              : '<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">إجابة خاطئة ✖</span>');
+
+        const userChoiceText = userAns !== undefined ? q.options[userAns] : '—';
+        const correctChoiceText = q.options[q.answer];
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="text-xs font-bold text-slate-500">سؤال ${idx + 1} • ${q.unit}</span>
+            ${statusBadge}
+          </div>
+          <h4 class="text-base sm:text-lg font-extrabold text-slate-900 mb-3 leading-snug">${q.question}</h4>
+          ${q.visual ? `<div class="mb-3 p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-center">${q.visual}</div>` : ''}
+          <div class="space-y-1.5 text-sm">
+            ${!isCorrect ? `
+              <div class="p-2.5 rounded-xl bg-rose-50 text-rose-900 font-bold">
+                إجابتك: <span class="underline">${userChoiceText}</span>
+              </div>
+            ` : ''}
+            <div class="p-2.5 rounded-xl bg-emerald-50 text-emerald-900 font-bold">
+              الإجابة الصحيحة: <span>${correctChoiceText}</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-50 text-slate-600 text-xs sm:text-sm mt-2">
+              <strong class="text-slate-800">التوضيح:</strong> ${q.explanation}
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      if (container.innerHTML === '') {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-8 text-center border border-slate-200 text-slate-500 font-bold">
+            لا توجد أسئلة مطابقة لهذا التصنيف.
+          </div>
+        `;
+      }
+    }
+
+    // إدارة النافذة المنبثقة
+    function openModal(title, message, onConfirm) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMessage').textContent = message;
+      modalConfirmCallback = onConfirm;
+      document.getElementById('customModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('customModal').classList.add('hidden');
+      modalConfirmCallback = null;
+    }
+
+    document.getElementById('modalConfirmBtn').addEventListener('click', () => {
+      const cb = modalConfirmCallback;
+      closeModal();
+      if (typeof cb === 'function') cb();
+    });
+  </script>
+</body>
+</html>
